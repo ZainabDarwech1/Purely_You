@@ -1,0 +1,81 @@
+{% extends "template.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/drs.css') }}">
+{% endblock %}
+
+{% block content %}
+<blockquote>"Your skin tells a story—let a dermatologist help you write it beautifully."
+
+</blockquote>
+<br>
+<div class="covers">
+    <div><img src="{{ url_for('static', filename='images/glitter-removebg-preview.png')}}"></div>
+    <div><p>Click, Diagnose, Glow</p>
+        <p>—All Online</p></div>
+</div>
+<br>
+
+<!--dermatologists-->
+<section class="dermatologists-section">
+    <h2  class="Ttiles">Meet Our Dermatologists</h2>
+    <div class="dermatologist-grid">
+    <!-- Dermatologist 1 -->
+    <div class="dermatologist">
+    <img src="{{ url_for('static', filename='images/d1.png')}}" alt="Dr. karim Nassar">
+    <h3  class="drName">Dr. karim Nassar</h3>
+    <p>Graduated from Harvard Medical School, specialized in clinical dermatology.</p>
+    <form onsubmit="handleAppointment(event, 'karim')">
+    <input type="date" name="appointmentDate" required />
+    <button type="submit">Book an Appointment</button>
+    </form>
+    </div>
+    <!-- Dermatologist 2 -->
+    <div class="dermatologist">
+    <img src="{{ url_for('static', filename='images/Dr.-Nada-Soueidan-1-Photoroom.png')}}" alt="Dr. Leila Kassem">
+    <h3  class="drName">Dr. Leila kassem</h3>
+    <p>Trained at University of Paris. Expert in cosmetic skin solutions.</p>
+    <form onsubmit="handleAppointment(event, 'leila')">
+    <input type="date" name="appointmentDate" required />
+    <button type="submit">Book an Appointment</button>
+    </form>
+    </div>
+    
+    <!-- Dermatologist 3 -->
+    <div class="dermatologist">
+    <img src="{{ url_for('static', filename='images/antoine-ghanem-min-Photoroom.png')}}" alt="Dr. samir ghali">
+    <h3  class="drName">Dr. samir ghali</h3>
+    <p>Studied at Johns Hopkins University. Focus on acne & youth skin care.</p>
+    <form onsubmit="handleAppointment(event, 'samir')">
+    <input type="date" name="appointmentDate" required />
+    <button type="submit">Book an Appointment</button>
+    </form>
+    </div>
+    <!-- Dermatologist 4 -->
+    <div class="dermatologist">
+    <img src="{{ url_for('static', filename='images/unnamed-Photoroom.png')}}" alt="Dr. yara mansour">
+    <h3 class="drName">Dr. yara mansour</h3>
+    <p>London School of Medicine graduate. Hair & scalp specialist.</p>
+    <form onsubmit="handleAppointment(event, 'yara')">
+    <input type="date" name="appointmentDate" required />
+    <button type="submit">Book an Appointment</button>
+    </form>
+    </div>
+    </div>
+    <p id="appointmentMsg" class="hidden"></p>
+    </section>
+    <br>
+
+    <div class="marquee-container">
+<div class="marquee">
+<span>  CHECK OUR NEW SERVICES  </span>
+<span>  CHECK OUR NEW SERVICES  </span>
+<span>  CHECK OUR NEW SERVICES  </span>
+<span>  CHECK OUR NEW SERVICES  </span>
+</div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

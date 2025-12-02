@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='images/logo.png') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/homestyle.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!--fontawesome to show the icons-->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+{% block extra_css %}
+
+{% endblock %}
+</head>
+<body>
+
+<header>
+<div id="div1">
+<div class="right-icons">
+<a href="{{ url_for('cart') }}"><i class="fa-solid fa-cart-shopping"></i></a>
+<a href="{{ url_for('profile') }}"><i class="fa-solid fa-user"></i></a>
+<button id="sortBtn" onclick="sortProducts()">
+    <i class="fas fa-sort-amount-down"></i> Sort
+</button>
+</div>
+<h3 id="brand">Purely    You</h3>
+<div class="left-icons">
+    <i class="fa-solid fa-magnifying-glass" onclick="toggleSearch()"></i>
+    <!--for activating searchbtn-->
+    <input id="search-box" type="text" placeholder="Search products" onkeypress="searchProduct(event)"
+    style="display: none; border: none;">
+
+    </div>
+</header>
+<main>
+
+<!--navbar-->
+<nav>
+<ul>
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="{{ url_for('skin') }}">Skin</a></li>
+    <li><a href="{{ url_for('hair') }}">Hair</a></li>
+    <li><a href="{{ url_for('makeup') }}">Makeup</a></li>
+    <li><a href="{{ url_for('tests') }}">Skin & Hair test</a></li>
+    <li><a href="{{ url_for('drs') }}">Dermatologists</a></li>
+    <li><a href="{{ url_for('ourStory') }}">Our Story</a></li>
+    <li><a href="{{ url_for('offers') }}">Offers</a></li>
+</ul>
+</nav>
+<br>
+<!--inspo pictures-->
+<div class="container" id="inspiration">
+<img src="{{ url_for('static', filename='images/s1.jpg')}}">
+<img src="{{ url_for('static', filename='images/s2.jpg')}}">
+<img src="{{ url_for('static', filename='images/s3.jpg')}}">
+<img src="{{ url_for('static', filename='images/s4.jpg')}}">
+<img src="{{ url_for('static', filename='images/s5.jpg')}}">
+<img src="{{ url_for('static', filename='images/s6.jpg')}}">
+<img src="{{ url_for('static', filename='images/s7.jpg')}}">
+<img src="{{ url_for('static', filename='images/s8.jpg')}}">
+<img src="{{ url_for('static', filename='images/s9.jpg')}}">
+<img src="{{ url_for('static', filename='images/s10.png')}}">
+</div>
+{% block content %}
+{% endblock %}
+</main>
+<footer>
+    <div class="footer-content">
+        <div class="footer-section">
+            <h3>Purely YOU</h3>
+            <p>Crafted for you—pure, personal, powerful.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('profile') }}">profile</a></li>
+                <li><a href="{{ url_for('login') }}">login</a></li>
+                <li><a href="{{ url_for('ourStory') }}">About Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-section map">
+            <h2 id="branches">Our Branches</h2>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/d/u/0/embed?mid=1iNqfIi02rndZNHz_GpcmcBeUl-g5M_8&ehbc=2E312F&noprof=1"
+                        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Purely You | All Rights Reserved</p>
+    </div>
+    <!-- Chatbot -->
+    <div id="chatbot-button" onclick="toggleChatbot()">💬</div>
+    <div id="chatbot-window">
+        <div id="chatbot-header">Purely You Bot 💖 <span onclick="toggleChatbot()">✖️</span></div>
+        <div id="chatbot-messages"></div>
+        <input type="text" id="chatbot-input" placeholder="Ask me something...">
+    </div>
+</footer>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

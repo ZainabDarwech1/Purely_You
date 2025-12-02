@@ -1,0 +1,203 @@
+{% extends "template.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/skinpage.css') }}">
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<!-- AOS CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" />
+{% endblock %}
+{% block content %}
+<blockquote>"Glow with confidence — because your skin deserves the same love you give to others."</blockquote>
+<br>
+
+<h2 class="Ttiles" id="skinTtile">SKIN CARE PRODUCTS</h2>
+<br>
+<div class="product-container">
+  {% for product in products %}
+  <div class="product" onclick="this.classList.toggle('flipped')">
+      <div class="product-inner">
+          <div class="product-front">
+              <img src="{{ url_for('static', filename=product.image_url) }}" alt="{{ product.name }}">
+              <i class="fa-solid fa-heart wishlist-icon"></i>
+              <h4 class="title">{{ product.name }}</h4>
+              <span class="price">${{ product.price }}</span>
+          </div>
+          <div class="product-back">
+              <p>{{ product.description }}</p>
+              <i class="fa-solid fa-cart-plus buy-btn" onclick="addToCart(event, this)"></i>
+              <div class="rating-stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+              </div>
+              <div class="quantity-controls" onclick="event.stopPropagation();">
+                  <button class="decrease-btn">−</button>
+                  <span class="quantity">1</span>
+                  <button class="increase-btn">+</button>
+              </div>
+          </div>
+      </div>
+  </div>
+  {% endfor %}
+</div>
+<br>
+<div class="marquee-container">
+    <div class="marquee">
+    <span>  SALE SALE SALE 30%  </span>
+    <span>  SALE SALE SALE 30%  </span>
+    <span>  SALE SALE SALE 30%  </span>
+    <span>  SALE SALE SALE 30%  </span>
+    <span>  SALE SALE SALE 30%  </span>
+    <span>  SALE SALE SALE 30%  </span>
+    <span>  SALE SALE SALE 30%  </span>
+    <span>  SALE SALE SALE 30%  </span>
+    </div>
+    </div>
+</main>
+<br>
+
+<section class="Feedbacks" data-aos="fade-up">
+    <div class="container swiper mySwiper">
+      <header class="section__header">
+        <h4>Feedbacks from Our Clients</h4>
+        <h1>Our Clients</h1>
+      </header>
+  
+      <!-- Swiper Slides -->
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <p>"i had for years of skin problems and no one could solve it except for Purely YOU through their effective products."</p>
+          <div class="our__client">
+            <div class="our__client-image">
+              <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="hiba al saaidy">
+            </div>
+            <div class="our__client-info">
+              <h5>Rania Darwish</h5>
+              <small>accountant</small>
+            </div>
+          </div>
+        </div>
+  
+        <div class="swiper-slide">
+          <p>"My goal was to take care of my skin in order to dispense with chemical preparations and Purely YOU was an excellent choice."</p>
+          <div class="our__client">
+            <div class="our__client-image">
+              <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="fatima mansour">
+            </div>
+            <div class="our__client-info">
+              <h5>Fatima Mansour</h5>
+              <small>developer</small>
+            </div>
+          </div>
+        </div>
+  
+         
+        <div class="swiper-slide">
+            <p>"Finally a cream that doesn’t leave me shiny. Lightweight and effective."</p>
+            <div class="our__client">
+              <div class="our__client-image">
+                <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="hadi">
+              </div>
+              <div class="our__client-info">
+                <h5>Hadi Khazaal</h5>
+                <small>CEO </small>
+              </div>
+            </div>
+          </div>
+  
+           
+        <div class="swiper-slide">
+            <p>"Woke up with my skin feeling baby soft. Loved the subtle rose scent!"</p>
+            <div class="our__client">
+              <div class="our__client-image">
+                <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="zainab yassine">
+              </div>
+              <div class="our__client-info">
+                <h5>Zainab Yassine</h5>
+                <small>Dr</small>
+              </div>
+            </div>
+          </div>
+  
+           
+        <div class="swiper-slide">
+            <p>"Non-greasy and doesn’t sting my eyes. Great for everyday use and Smells great and makes my beard and skin feel smooth all day"</p>
+            <div class="our__client">
+              <div class="our__client-image">
+                <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="yasser fadlallah">
+              </div>
+              <div class="our__client-info">
+                <h5>Yasser fadlallah</h5>
+                <small>software eng</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <p>"Removes oil without drying my skin. Feels clean and fresh after gym."</p>
+            <div class="our__client">
+              <div class="our__client-image">
+                <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="ayman">
+              </div>
+              <div class="our__client-info">
+                <h5>Ayman Zein</h5>
+                <small>math prof</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-slide">
+            <p>"This serum gave me a natural glow in just a week. Totally worth it."</p>
+            <div class="our__client">
+              <div class="our__client-image">
+                <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="aya">
+              </div>
+              <div class="our__client-info">
+                <h5>aya</h5>
+                <small>pharmacist</small>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <p>"Fine lines are fading, and my under-eyes look brighter. So impressed"</p>
+            <div class="our__client">
+              <div class="our__client-image">
+                <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="zahraa">
+              </div>
+              <div class="our__client-info">
+                <h5>Danielle Hammoud</h5>
+                <small>Developer</small>
+              </div>
+            </div>
+          </div>
+                    <div class="swiper-slide">
+            <p>"This serum gave me a natural glow in just a week. Totally worth it."</p>
+            <div class="our__client">
+              <div class="our__client-image">
+                <img src="{{ url_for('static', filename='images/feed.jpg')}}" alt="aya">
+              </div>
+              <div class="our__client-info">
+                <h5>Bilal Mashmushi</h5>
+                <small>student</small>
+              </div>
+            </div>
+          </div>
+    
+        <!-- Add more slides as needed... -->
+      </div>
+  
+      <!-- Swiper Pagination (dots) -->
+      <div class="swiper-pagination"></div>
+    </div>
+  </section>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<!-- AOS JS -->
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="{{ url_for('static', filename='js/product.js') }}"></script>
+{% endblock %}

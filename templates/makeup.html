@@ -1,0 +1,75 @@
+{% extends "template.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/makeup.css') }}">
+{% endblock %}
+
+{% block content %}
+<blockquote>“Makeup is art — your face, the masterpiece.”</blockquote>
+<br>
+<h2 class="Ttiles" id="skinTtile">Our Makeup Line</h2>
+<br>
+<div class="product-container">
+    {% for product in products %}
+      {% if product.category == 'makeup' %}
+      <div class="product" onclick="this.classList.toggle('flipped')">
+        <div class="product-inner">
+          <div class="product-front">
+            <img src="{{ url_for('static', filename=product.image_url) }}" alt="{{ product.name }}">
+            <i class="fa-solid fa-heart wishlist-icon"></i>
+            <h4 class="title">{{ product.name }}</h4>
+            <span class="price">${{ '%.2f'|format(product.price) }}</span>
+          </div>
+          <div class="product-back">
+            <p>{{ product.description }}</p>
+            <i class="fa-solid fa-cart-plus buy-btn"></i>
+            <div class="rating-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <div class="quantity-controls">
+              <button class="decrease-btn">−</button>
+              <span class="quantity">1</span>
+              <button class="increase-btn">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  
+<br>
+<div class="marquee-container">
+    <div class="marquee">
+        <span> OUR NEW COLLECTION IS ON THE WAY </span>
+        <span> OUR NEW COLLECTION IS ON THE WAY </span>
+        <span> OUR NEW COLLECTION IS ON THE WAY </span>
+        <span> OUR NEW COLLECTION IS ON THE WAY </span>
+    </div>
+</div>
+<div class="scroll-container">
+    <h3 class="Ttiles">From Shelf to Self: Your Makeup Journey</h3>
+    <button class="scroll-btn left-btn">◀</button>
+    <div class="scroll-content">
+        <iframe src="https://www.youtube.com/embed/bEKufM_im88" controls alt="Tutorial 3"></iframe>
+        <iframe src="https://www.youtube.com/embed/SkYCJE9yLvM" controls alt="Tutorial 1"></iframe>
+        <iframe src="https://www.youtube.com/embed/ZVM_E8XJF1Y" controls alt="Tutorial 2"></iframe>
+        <iframe src="https://www.youtube.com/embed/JPUbSvsxjsY" controls alt="Tutorial 4"></iframe>
+        <iframe src="https://www.youtube.com/embed/TansosNLTfc" controls alt="Tutorial 5"></iframe>
+        <iframe src="https://www.youtube.com/embed/3zQwDu2dOvg" controls alt="Tutorial 6"></iframe>
+        <iframe src="https://www.youtube.com/embed/x3ng1jtSE9g" controls alt="Tutorial 7"></iframe>
+        <iframe src="https://www.youtube.com/embed/oQkQv1ULyzs" controls alt="Tutorial 8"></iframe>
+        <iframe src="https://www.youtube.com/embed/amtoSh3vgCE" controls alt="Tutorial 9"></iframe>
+        <iframe src="https://www.youtube.com/embed/T7t-SxGGtCg" controls alt="Tutorial 10"></iframe>
+    </div>
+    <button class="scroll-btn right-btn">▶</button>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+<script src="{{ url_for('static', filename='js/product.js') }}"></script>
+{% endblock %}

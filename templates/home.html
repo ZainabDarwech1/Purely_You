@@ -1,0 +1,48 @@
+{% extends "template.html" %}
+
+{% block content %}
+<blockquote>“Where skincare meets self-care — because beauty begins the moment you choose you.”</blockquote>
+<br>
+<div class="covers">
+<div><img src="{{ url_for('static',filename='images/bundle.png') }}"></div>
+<div><p>Enjoy your Journey</p>
+<p>with purely YOU</p></div>
+</div>
+<br>
+<div class="marquee-container">
+<div class="marquee">
+<span>  CHECK OUR NEW PRODUCTS  </span>
+<span>  CHECK OUR NEW PRODUCTS  </span>
+<span>  CHECK OUR NEW PRODUCTS  </span>
+<span>  CHECK OUR NEW PRODUCTS  </span>
+</div>
+</div>
+<br>
+<div class="scroll-container">
+    <button class="scroll-btn left-btn">◀</button>
+    <div class="scroll-content">
+    <img src="{{ url_for('static', filename='images/p1.png')}}">
+    <img src="{{ url_for('static',filename='images/p2.png') }}">
+    <img src="{{ url_for('static',filename='images/p3 (1).png') }}">
+    <img src="{{ url_for('static',filename='images/p4.png') }}">
+    <img src="{{ url_for('static',filename='images/p5.png') }}">
+    <img src="{{ url_for('static',filename='images/p6.png') }}">
+    <img src="{{ url_for('static',filename='images/p7.png') }}">
+    <img src="{{ url_for('static',filename='images/p8.png') }}">
+    <img src="{{ url_for('static',filename='images/p9.png') }}">
+    <img src="{{ url_for('static',filename='images/p10.png') }}">
+    <img src="{{ url_for('static',filename='images/h1.jpg') }}">
+    <img src="{{ url_for('static',filename='images/h2.png') }}">
+    <img src="{{ url_for('static',filename='images/h3.png') }}">
+    <img src="{{ url_for('static',filename='images/h4.png') }}">
+    <img src="{{ url_for('static',filename='images/h5.png') }}">
+    <img src="{{ url_for('static',filename='images/h6.png') }}">
+    <img src="{{ url_for('static',filename='images/h7.png') }}">
+    </div>
+    <button class="scroll-btn right-btn">▶</button>
+</div>
+<br>
+<video src="{{ url_for('static',filename='images/video.mp4') }}" height="500px" controls></video>
+{% endblock %}
+{% block extra_js %} <script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purely You - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin-dashboard.css') }}">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <h1>Purely You</h1>
+                <p>Admin Dashboard</p>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="#header" class="active">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#recent-orders">
+                        <i class="fas fa-receipt"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#recent-reviews">
+                        <i class="fas fa-star"></i>
+                        <span>Reviews</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#cards">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="/logout">
+                        <i class="fas fa-cog"></i>
+                        <span>Log out</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#add-product-form">
+                        <i class="fas fa-plus"></i>
+                        <span>Add Product</span>
+                    </a>
+                </li>
+                
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header" id="header">
+                <h2>Dashboard Overview</h2>
+                <div class="user-info">
+                    <img src="{{ url_for('static', filename='images/shushu.jpg') }}" alt="User">
+                    <span>Admin</span>
+                </div>
+            </div>
+
+            <!-- Cards Section -->
+            <div class="cards" id="cards">
+                <div class="card card-1">
+                    <div class="card-header">
+                        <h4>Total Revenue</h4>
+                        <i class="fas fa-dollar-sign"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3>$12,345</h3>
+                        <p>+12% from last month</p>
+                    </div>
+                </div>
+                <div class="card card-2">
+                    <div class="card-header">
+                        <h4>New Orders</h4>
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3>156</h3>
+                        <p>+5% from last month</p>
+                    </div>
+                </div>
+                <div class="card card-3">
+                    <div class="card-header">
+                        <h4>Products</h4>
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3>42</h3>
+                        <p>+3 new this month</p>
+                    </div>
+                </div>
+                <div class="card card-4">
+                    <div class="card-header">
+                        <h4>Customers</h4>
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="card-body">
+                        <h3>1,234</h3>
+                        <p>+89 new this month</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders Section -->
+            <div class="recent-orders" id="recent-orders">
+                <h3>Recent Orders</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td id="fatima_order">#PY-1001</td>
+                            <td>Fatima Mansour</td>
+                            <td>Jun 12, 2025</td>
+                            <td>$89.99</td>
+                            <td><span class="status status-completed">Completed</span></td>
+                            <td><a href="#fatima_order">View</a></td>
+                        </tr>
+                        <tr>
+                            <td id="Zainab_order">#PY-1002</td>
+                            <td>Zainab Yassine</td>
+                            <td>Jun 11, 2025</td>
+                            <td>$124.50</td>
+                            <td><span class="status status-processing">Processing</span></td>
+                            <td><a href="#Zainab_order">View</a></td>
+                        </tr>
+                        <tr>
+                            <td id="yasser_order">#PY-1003</td>
+                            <td>Yasser Fadlallah</td>
+                            <td>Jun 10, 2025</td>
+                            <td>$67.25</td>
+                            <td><span class="status status-pending">Pending</span></td>
+                            <td><a href="#yasser_order">View</a></td>
+                        </tr>
+                        <tr>
+                            <td id="danielle_order">#PY-1003</td>
+                            <td>danielle Hammoud</td>
+                            <td>Jun 9, 2025</td>
+                            <td>$67.25</td>
+                            <td><span class="status status-pending">Pending</span></td>
+                            <td><a href="#danielle_order">View</a></td>
+                        </tr>
+                        <tr>
+                            <td id="ayman_order">#PY-1003</td>
+                            <td>Ayman al Zein</td>
+                            <td>Jun 10, 2025</td>
+                            <td>$67.25</td>
+                            <td><span class="status status-pending">Pending</span></td>
+                            <td><a href="#ayman_order">View</a></td>
+                        </tr>
+                        <tr>
+                            <td id="rania_order">#PY-1003</td>
+                            <td>Rania Darwish</td>
+                            <td>Jun 10, 2025</td>
+                            <td>$67.25</td>
+                            <td><span class="status status-pending">Pending</span></td>
+                            <td><a href="#rania_order">View</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Recent Reviews Section -->
+            <div class="recent-reviews" id="recent-reviews">
+                <h3>Recent Product Reviews</h3>
+                <div class="review">
+                    <img src="{{ url_for('static', filename='images/zuzu.jpg') }}" alt="User">
+                    <div class="review-info">
+                        <h4>mohammad Hajj</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"The hydrating serum completely transformed my skin!"</p>
+                    </div>
+                </div>
+                <div class="review">
+                    <img src="{{ url_for('static', filename='images/shushu.jpg') }}" alt="User">
+                    <div class="review-info">
+                        <h4>leen Eidy</h4>
+                        <div class="stars">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                        </div>
+                        <p>"Great product, but packaging could be better."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <hr>
+<div class="add-product-section" id="add-product-form">
+    <h3>Add New Product</h3>
+    <form method="POST" action="{{ url_for('add_product') }}">
+        {{ form.hidden_tag() }}
+
+        <label>Product Name:</label>
+        {{ form.name(class="form-control") }}
+
+        <label>Description:</label>
+        {{ form.description(class="form-control") }}
+
+        <label>Price ($):</label>
+        {{ form.price(class="form-control") }}
+
+        <label>Image URL:</label>
+        {{ form.image_url(class="form-control") }}
+
+        <label>Category:</label>
+        {{ form.category(class="form-control") }}
+
+        <br>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+</div>
+
+
+    <script src="{{ url_for('static', filename='js/admin-dashboard.js') }}"></script>
+</body>
+</html>

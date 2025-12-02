@@ -1,0 +1,87 @@
+{% extends "template.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ourStory.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="content">
+
+  <p class="paragraph">
+    In 2015, two hearts—Shahd and Zainab—came together with one dream: to help every person feel seen, loved, and
+    beautiful in their own skin. From mixing homemade remedies to whispering about wild ideas under fairy lights,
+    Purely YOU grew from friendship, late-night inspiration, and unconditional love. We didn’t just build a brand—we
+    built a promise: that beauty should feel like home. With every product, every tip, and every touch, we pour in
+    the same love we had from the start. This isn’t just our story—it’s yours too.
+  </p>
+
+  <div class="image">
+    <img src="{{ url_for('static', filename='images/model.jpg')}}">
+  </div>
+</div>
+
+<section class="collabs-section">
+  <h2 class="section-title">Collaborations</h2>
+  <div class="collab-slider">
+    <div class="collab-track">
+      <!-- First logo -->
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/vichy-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/vichy-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/theordinary-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/theordinary-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/rarebeauty-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/rarebeauty-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/hudabeauty-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/hudabeauty-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/ceraVe-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/ceraVe-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/laroche-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/laroche-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/kiko-removebg-preview.png')}}"
+        data-src="{{ url_for('static', filename='images/kiko-removebg-preview.png')}}"
+          loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/hudabeauty-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/hudabeauty-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/theordinary-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/theordinary-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/ceraVe-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/ceraVe-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/hudabeauty-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/hudabeauty-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/theordinary-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/theordinary-removebg-preview.png')}}" loading="lazy" />
+      </div>
+      <div class="collab-logo">
+        <img src="{{ url_for('static', filename='images/ceraVe-removebg-preview.png')}}"
+          data-src="{{ url_for('static', filename='images/ceraVe-removebg-preview.png')}}" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

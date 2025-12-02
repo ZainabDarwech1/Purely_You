@@ -1,0 +1,43 @@
+{% extends "template.html" %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/offers.css') }}">
+{% endblock %}
+{% block content %}
+<blockquote>"Exclusive offers, just for you – because you deserve the best!"</blockquote>
+<br>
+<div class="offers-container">
+    <section class="offer-card">
+        <img src="{{ url_for('static', filename='images/delivery.jpg')}}" alt="Free Delivery">
+        <div class="offer-details">
+            <h2>Free Delivery</h2>
+            <p>Orders $50 and more get FREE delivery (save $4).</p>
+        </div>
+    </section>
+    <section class="offer-card">
+        <img src="{{ url_for('static', filename='images/discount.jpg')}}" alt="Bulk Discount">
+        <div class="offer-details">
+            <h2>20% Off</h2>
+            <p>Buy 4 or more products and get 20% off your order.</p>
+        </div>
+    </section>
+    <section class="offer-card">
+        <img src="{{ url_for('static', filename='images/pack1.png')}}" alt="Skincare Routine">
+        <div class="offer-details">
+            <h2>Skincare Routine Package</h2>
+            <p>Specially priced complete skin care set for glowing skin(25$ ONLY!!).</p>
+            <button class="add-to-cart" onclick="addSpecial('skincare')">Add to Cart</button>
+        </div>
+    </section>
+    <section class="offer-card">
+        <img src="{{ url_for('static', filename='images/pack2.png')}}" alt="Haircare Routine">
+        <div class="offer-details">
+            <h2>Haircare Routine Package</h2>
+            <p>Special offer on nourishing haircare essentials(30$ ONLY!!).</p>
+            <button class="add-to-cart" onclick="addSpecial('haircare')">Add to Cart</button>
+        </div>
+    </section>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends "template.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/hairpage.css') }}">
+{% endblock %}
+
+{% block content %}
+<blockquote>"Good hair speaks louder than words _ let yours scream fabulous!"</blockquote>
+<br>
+
+<h2 class="Ttiles" id="hairTtile">HAIR CARE PRODUCTS</h2>
+<br>
+<div class="product-container">
+    {% for product in products if product.category == 'hair' %}
+    <div class="product" onclick="this.classList.toggle('flipped')">
+        <div class="product-inner">
+            <div class="product-front">
+                <img src="{{ url_for('static', filename=product.image_url) }}" alt="{{ product.name }}">
+                <i class="fa-solid fa-heart wishlist-icon"></i>
+                <h4 class="title">{{ product.name }}</h4>
+                <span class="price">${{ product.price }}</span>
+            </div>
+            <div class="product-back">
+                <p>{{ product.description }}</p>
+                <i class="fa-solid fa-cart-plus buy-btn" onclick="addToCart(event, this)"></i>
+                <div class="rating-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <div class="quantity-controls" onclick="event.stopPropagation();">
+                    <button class="decrease-btn">−</button>
+                    <span class="quantity">1</span>
+                    <button class="increase-btn">+</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<br>
+<div class="marquee-container">
+<div class="marquee">
+<span>  SALE SALE SALE 30%  </span>
+<span>  SALE SALE SALE 30%  </span>
+<span>  SALE SALE SALE 30%  </span>
+<span>  SALE SALE SALE 30%  </span>
+<span>  SALE SALE SALE 30%  </span>
+<span>  SALE SALE SALE 30%  </span>
+<span>  SALE SALE SALE 30%  </span>
+<span>  SALE SALE SALE 30%  </span>
+</div>
+</div>
+</main>
+<br>
+<div class="why-container" id="why">
+<div class="image-box">
+<img src="{{ url_for('static', filename='images/products.jpg')}}" alt="collection of our products" />
+</div>
+<div class="content-box">
+<h2 class="section-title">Why Our Products?</h2>
+<div class="features-grid">
+<div class="feature-card">
+<h4>100% Natural</h4>
+<p>All our products are made from pure, plant-based ingredients—no harsh chemicals, no artificial fragrances, just nature doing what it does best.</p>
+</div>
+<div class="feature-card">
+<h4>No Side Effects</h4>
+<p>Gentle on your skin, tough on skin concerns. Our formulas are dermatologist-tested and crafted to be free from irritation and side effects.</p>
+</div>
+<div class="feature-card">
+<h4>Cruelty-Free</h4>
+<p>We believe in beauty that does no harm. Our products are cruelty-free, eco-friendly, and packed in recyclable packaging—because loving the planet is beautiful too.</p>
+</div>
+<div class="feature-card">
+<h4>All Hair Types</h4>
+<p>Whether you're oily, dry, curly, or sensitive — we’ve got you. Our collection is inclusive and adaptive, designed to bring out your best naturally.</p>
+</div>
+</div>
+</div>
+</div>
+<br>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/home.js') }}"></script>
+<script src="{{ url_for('static', filename='js/product.js') }}"></script>
+{% endblock %}
